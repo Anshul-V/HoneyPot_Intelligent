@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sessions - Intelligent Honeypot Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🍯 Intelligent Honeypot Dashboard</h1>
+            <ul>
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/sessions">Sessions</a></li>
+                <li><a href="/stats">Statistics</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2>Attack Sessions</h2>
+        <p class="dashboard-description">Browse session summaries and attacker behavior details.</p>
+
+        <div id="session-summary" class="summary-blocks">
+            <div class="summary-card">
+                <h3>Total Sessions</h3>
+                <p id="summary-total-sessions">-</p>
+            </div>
+            <div class="summary-card risk-card">
+                <h3>High Risk</h3>
+                <p id="summary-high-risk">-</p>
+            </div>
+            <div class="summary-card medium-card">
+                <h3>Medium Risk</h3>
+                <p id="summary-medium-risk">-</p>
+            </div>
+            <div class="summary-card low-card">
+                <h3>Low Risk</h3>
+                <p id="summary-low-risk">-</p>
+            </div>
+        </div>
+        
+        <table id="sessions-table">
+            <thead>
+                <tr>
+                    <th>Session ID</th>
+                    <th>Attacker IP</th>
+                    <th>Events</th>
+                    <th>Risk Level</th>
+                    <th>Attack Types</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+</body>
+</html>

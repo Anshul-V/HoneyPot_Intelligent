@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Honeypot Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🍯 Intelligent Honeypot Dashboard</h1>
+            <ul>
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/sessions">Sessions</a></li>
+                <li><a href="/stats">Statistics</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2>Attack Intelligence Dashboard</h2>
+        <p class="dashboard-description">Live honeypot statistics and risk insights powered by the API.</p>
+        
+        <div id="stats-container">
+            <div class="stat-card">
+                <h3>Total Attacks</h3>
+                <p id="total-attacks">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Unique IPs</h3>
+                <p id="unique-ips">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Sessions</h3>
+                <p id="total-sessions">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Avg. Session Risk</h3>
+                <p id="avg-risk">-</p>
+            </div>
+            <div class="stat-card success-card">
+                <h3>Successful Logins</h3>
+                <p id="successful-logins">-</p>
+            </div>
+            <div class="stat-card failure-card">
+                <h3>Failed Logins</h3>
+                <p id="failed-logins">-</p>
+            </div>
+        </div>
+
+        <section id="alerts-section">
+            <div class="alert-panel">
+                <h3>Active Alerts</h3>
+                <ul id="alerts-container">
+                    <li class="alert-empty">No active alerts</li>
+                </ul>
+            </div>
+            <div class="alert-panel incident-panel">
+                <h3>Multi-stage Attacks</h3>
+                <p id="multi-stage-count">-</p>
+                <div id="multi-stage-list" class="incident-list"></div>
+            </div>
+        </section>
+
+        <section id="charts">
+            <div class="chart">
+                <h3>Attack Distribution</h3>
+                <canvas id="attack-chart"></canvas>
+            </div>
+            <div class="chart">
+                <h3>Risk Levels</h3>
+                <canvas id="risk-chart"></canvas>
+            </div>
+            <div class="chart">
+                <h3>Top Attacking IPs</h3>
+                <canvas id="attacker-chart"></canvas>
+            </div>
+        </section>
+
+        <section id="top-sessions">
+            <h3>High-Risk Sessions</h3>
+            <div class="top-sessions-grid" id="top-sessions-container"></div>
+        </section>
+
+        <section id="response-intel">
+            <div class="panel">
+                <h3>Blocked Attackers</h3>
+                <table class="data-table" id="blacklist-table">
+                    <thead>
+                        <tr>
+                            <th>IP</th>
+                            <th>Reason</th>
+                            <th>Risk Score</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="4">Loading blocked attackers...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="panel">
+                <h3>Geo Intelligence</h3>
+                <div id="top-countries-list" class="info-list">Loading top regions...</div>
+                <div id="repeat-offenders-list" class="info-list">Loading repeat offenders...</div>
+            </div>
+        </section>
+
+        <section id="live-feed-section">
+            <h3>Real-Time Activity Feed</h3>
+            <table class="data-table" id="live-feed-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>IP</th>
+                        <th>Event</th>
+                        <th>Attack Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="4">Waiting for events...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+</body>
+</html>

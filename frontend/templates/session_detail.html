@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Details - Intelligent Honeypot Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🍯 Intelligent Honeypot Dashboard</h1>
+            <ul>
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/sessions">Sessions</a></li>
+                <li><a href="/stats">Statistics</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2>Session Details</h2>
+        <div id="session-detail"></div>
+
+        <section id="attack-chain-summary">
+            <h3>Attack Chain Summary</h3>
+            <div id="attack-chain-info" class="info-list">
+                <div>Loading attack chain data...</div>
+            </div>
+        </section>
+
+        <section id="event-list">
+            <h3>Event Timeline</h3>
+            <table id="session-events-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Timestamp</th>
+                        <th>Event</th>
+                        <th>Command</th>
+                        <th>Attack Type</th>
+                        <th>MITRE</th>
+                        <th>Risk</th>
+                        <th>User</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Event rows rendered by JavaScript -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+</body>
+</html>
