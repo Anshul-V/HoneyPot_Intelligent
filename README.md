@@ -59,23 +59,23 @@ Key architectural layers:
 
 ### Main Dashboard
 
-<img src="images/Dashboard.png" alt="Dashboard Overview" width="100%" />
+<img src="Images/Dashboard.png" alt="Dashboard Overview" width="100%" />
 
 ### Attack Charts & Session Analysis
 
-<img src="images/Charts.png" alt="Attack Charts" width="100%" />
+<img src="Images/Charts.png" alt="Attack Charts" width="100%" />
 
 ### High-Risk Sessions
 
-<img src="images/High Risk Sessions.png" alt="High Risk Sessions" width="100%" />
+<img src="Images/High Risk Sessions.png" alt="High Risk Sessions" width="100%" />
 
 ### Session Detail View
 
-<img src="images/Session Details.png" alt="Session Details" width="100%" />
+<img src="Images/Session Details.png" alt="Session Details" width="100%" />
 
 ### Attack Pattern Analysis
 
-<img src="images/Attack Pattern Analysis.png" alt="Attack Pattern Analysis" width="100%" />
+<img src="Images/Attack Pattern Analysis.png" alt="Attack Pattern Analysis" width="100%" />
 
 ---
 
